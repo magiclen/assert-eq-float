@@ -26,7 +26,7 @@
 macro_rules! assert_eq_float {
     (@standard $left:ident, $right:ident, $error:ident) => {
         if $left != $right {
-            use $crate::num_traits::float::FloatCore;
+            use $crate::FloatExt as _;
 
             let d_abs = ($left - $right).abs();
 
@@ -42,7 +42,7 @@ macro_rules! assert_eq_float {
     };
     (@custom $left:ident, $right:ident, $error:ident; $($arg:tt)+) => {
         if $left != $right {
-            use $crate::num_traits::float::FloatCore;
+            use $crate::FloatExt as _;
 
             let d_abs = ($left - $right).abs();
 

@@ -26,7 +26,7 @@
 macro_rules! assert_ne_float {
     (@standard $left:ident, $right:ident, $error:ident) => {
         {
-            use $crate::num_traits::float::FloatCore;
+            use $crate::FloatExt as _;
 
             let d_abs = ($left - $right).abs();
 
@@ -47,7 +47,7 @@ macro_rules! assert_ne_float {
         }
 
         {
-            use $crate::num_traits::float::FloatCore;
+            use $crate::FloatExt as _;
 
             let d_abs = ($left - $right).abs();
 

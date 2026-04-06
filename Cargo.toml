@@ -11,6 +11,3 @@ categories = ["no-std", "rust-patterns"]
 description = "This crate provides the `assert_eq_float!` macros that support floats."
 license = "MIT"
 include = ["src/**/*", "Cargo.toml", "README.md", "LICENSE"]
-
-[dependencies]
-num-traits = { version = "0.2", default-features = false }

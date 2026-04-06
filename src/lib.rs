@@ -22,17 +22,43 @@ The default margin of error is dynamically computed by properties of IEEE 754 fl
 
 #![no_std]
 
-#[doc(hidden)]
-pub extern crate num_traits;
-
 mod eq;
 mod ne;
 
-use num_traits::float::FloatCore;
+#[doc(hidden)]
+pub trait FloatExt: Copy {
+    fn abs(self) -> Self;
+    fn __get_error(self, other: Self) -> Self;
+}
+
+impl FloatExt for f32 {
+    #[inline]
+    fn abs(self) -> Self {
+        f32::abs(self)
+    }
+
+    #[inline]
+    fn __get_error(self, other: Self) -> Self {
+        // See: https://magiclen.org/float-precision/
+        self.abs().min(other.abs()) * f32::EPSILON * 8.0
+    }
+}
+
+impl FloatExt for f64 {
+    #[inline]
+    fn abs(self) -> Self {
+        f64::abs(self)
+    }
+
+    #[inline]
+    fn __get_error(self, other: Self) -> Self {
+        // See: https://magiclen.org/float-precision/
+        self.abs().min(other.abs()) * f64::EPSILON * 8.0
+    }
+}
 
 #[doc(hidden)]
 #[inline]
-pub fn get_error<T: FloatCore>(a: T, b: T) -> T {
-    // See: https://magiclen.org/float-precision/
-    a.abs().min(b.abs()) * T::epsilon() * T::from(8).unwrap()
+pub fn get_error<T: FloatExt>(a: T, b: T) -> T {
+    a.__get_error(b)
 }
