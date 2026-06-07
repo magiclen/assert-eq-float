@@ -6,6 +6,9 @@ fn basic() {
     debug_assert_eq_float!(0.0, 0.0; "not eq");
     debug_assert_eq_float!(0.0, 0.0, 1e-7);
     debug_assert_eq_float!(0.0, 0.0, 1e-7; "not eq");
+    debug_assert_eq_float!(f32::NEG_INFINITY, f32::NEG_INFINITY);
+    debug_assert_eq_float!(f64::NEG_INFINITY, f64::NEG_INFINITY; "not eq");
+    debug_assert_eq_float!(0.0, f64::MIN_POSITIVE, f64::MIN_POSITIVE * 2.0);
 }
 
 #[cfg(debug_assertions)]

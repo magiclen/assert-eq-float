@@ -4,6 +4,8 @@ use assert_eq_float::assert_ne_float;
 fn basic() {
     assert_ne_float!(0.0f32, 1.0e-7f32);
     assert_ne_float!(0.0f64, 1.0e-15f64);
+    assert_ne_float!(f32::INFINITY, f32::NEG_INFINITY);
+    assert_ne_float!(f64::INFINITY, f64::NEG_INFINITY);
 }
 
 #[test]
@@ -22,6 +24,9 @@ fn default_error_ok() {
     assert_ne_float!(1.1 + 0.1, 1.21);
 
     assert_ne_float!(1e100 + 2e100, 3.1e100; "equal");
+
+    assert_ne_float!(f64::NAN, f64::NAN);
+    assert_ne_float!(f64::NAN, 1.0);
 }
 
 #[test]
@@ -42,6 +47,9 @@ fn custom_error_ok() {
     assert_ne_float!(1e100 + 2e100, 3e100, 1e-7);
 
     assert_ne_float!(1e100 + 2e100, 3.1e100, 1e90; "equal");
+
+    assert_ne_float!(0.0, f64::MIN_POSITIVE, f64::MIN_POSITIVE);
+    assert_ne_float!(0.0, f64::MIN_POSITIVE, f64::MIN_POSITIVE; "equal");
 }
 
 #[test]
@@ -64,6 +72,18 @@ fn infinite_f64() {
 
 #[test]
 #[should_panic]
+fn neg_infinite_f32() {
+    assert_ne_float!(f32::NEG_INFINITY, f32::NEG_INFINITY);
+}
+
+#[test]
+#[should_panic]
+fn neg_infinite_f64() {
+    assert_ne_float!(f64::NEG_INFINITY, f64::NEG_INFINITY);
+}
+
+#[test]
+#[should_panic]
 fn zero_f32() {
     assert_ne_float!(0.0f32, 0.0f32);
 }
@@ -72,4 +92,16 @@ fn zero_f32() {
 #[should_panic]
 fn zero_f64() {
     assert_ne_float!(0.0f64, 0.0f64);
+}
+
+#[test]
+#[should_panic]
+fn custom_error_not_ok_with_min_positive() {
+    assert_ne_float!(0.0, f64::MIN_POSITIVE, f64::MIN_POSITIVE * 2.0);
+}
+
+#[test]
+#[should_panic]
+fn custom_message_nan_not_ok() {
+    assert_ne_float!(f64::NAN, 1.0; "equal");
 }
