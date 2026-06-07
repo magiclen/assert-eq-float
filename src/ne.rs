@@ -42,19 +42,14 @@ macro_rules! assert_ne_float {
         }
     };
     (@custom $left:ident, $right:ident, $error:ident; $($arg:tt)+) => {
-        if $left == $right {
-            panic!($($arg)+);
-        }
-
         {
             use $crate::FloatExt as _;
 
             let d_abs = ($left - $right).abs();
 
-            assert!(
-                d_abs >= $error,
-                $($arg)+
-            );
+            if $left == $right || d_abs < $error {
+                panic!($($arg)+);
+            }
         }
     };
     ($left:expr, $right:expr $(,)?) => {{

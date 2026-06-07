@@ -47,9 +47,13 @@ fn custom_error_ok() {
     assert_ne_float!(1e100 + 2e100, 3e100, 1e-7);
 
     assert_ne_float!(1e100 + 2e100, 3.1e100, 1e90; "equal");
+    assert_ne_float!(1.0, 2.0, f64::NAN);
+    assert_ne_float!(1.0, 2.0, f64::NAN; "equal");
 
     assert_ne_float!(0.0, f64::MIN_POSITIVE, f64::MIN_POSITIVE);
     assert_ne_float!(0.0, f64::MIN_POSITIVE, f64::MIN_POSITIVE; "equal");
+    assert_ne_float!(f64::NAN, f64::NAN; "equal");
+    assert_ne_float!(f64::NAN, 1.0; "equal");
 }
 
 #[test]
@@ -98,10 +102,4 @@ fn zero_f64() {
 #[should_panic]
 fn custom_error_not_ok_with_min_positive() {
     assert_ne_float!(0.0, f64::MIN_POSITIVE, f64::MIN_POSITIVE * 2.0);
-}
-
-#[test]
-#[should_panic]
-fn custom_message_nan_not_ok() {
-    assert_ne_float!(f64::NAN, 1.0; "equal");
 }
