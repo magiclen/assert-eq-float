@@ -34,7 +34,7 @@ pub trait FloatExt: Copy {
 impl FloatExt for f32 {
     #[inline]
     fn abs(self) -> Self {
-        f32::abs(self)
+        f32::from_bits(self.to_bits() & 0x7FFF_FFFF)
     }
 
     #[inline]
@@ -47,7 +47,7 @@ impl FloatExt for f32 {
 impl FloatExt for f64 {
     #[inline]
     fn abs(self) -> Self {
-        f64::abs(self)
+        f64::from_bits(self.to_bits() & 0x7FFF_FFFF_FFFF_FFFF)
     }
 
     #[inline]
